@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f4ee">
+  <title>typetest — Typing practice</title>
+  <style>
+    :root{--ink:#20251f;--muted:#788075;--line:#e4e8df;--canvas:#f3f4ee;--white:#fff;--green:#c4e875;--green-dark:#304922;--soft:#edf4df;--red:#bf5145;--shadow:0 18px 55px rgba(34,44,27,.07)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--canvas);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,textarea{font:inherit}button{-webkit-tap-highlight-color:transparent}.page{width:min(1160px,calc(100% - 48px));margin:0 auto}.setup-grid[hidden]{display:none!important}
+    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e0e4da}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:19px;font-weight:800;letter-spacing:-.06em;text-decoration:none}.brand-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--green);font-size:18px;color:#26331a}.top-note{color:var(--muted);font-size:12px}
+    main{padding:49px 0 60px}.hero{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:27px}.eyebrow{margin:0 0 11px;color:#68823e;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{margin:0;font-size:clamp(34px,5vw,52px);line-height:1.03;letter-spacing:-.07em;font-weight:760}.hero-copy{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.6}.hero-mark{flex:0 0 auto;padding:11px 14px;border:1px solid #e1e5db;border-radius:999px;background:#f9faf6;color:#606b57;font-size:11px;font-weight:650}
+    .setup-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:17px;align-items:stretch}.panel{border:1px solid var(--line);border-radius:18px;background:var(--white);box-shadow:var(--shadow)}.setup-panel{padding:27px 28px}.panel-kicker{margin:0 0 7px;color:#788270;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.panel-title{margin:0;font-size:19px;letter-spacing:-.04em}.panel-intro{margin:7px 0 24px;color:var(--muted);font-size:12px;line-height:1.55}.setting-group{margin-top:21px}.setting-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}.setting-label{font-size:11px;font-weight:750}.setting-helper{color:#8b9385;font-size:10px}.choice-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice{min-height:59px;padding:10px 12px;text-align:left;border:1px solid #e4e8de;border-radius:11px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}.choice:hover{border-color:#b9cd93}.choice[aria-pressed="true"]{border-color:#a9c76b;background:#f4f8ea;box-shadow:inset 0 0 0 1px #a9c76b}.choice strong{display:block;font-size:13px;font-weight:750}.choice small{display:block;margin-top:4px;color:#828b7b;font-size:10px}.setup-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:26px;padding-top:19px;border-top:1px solid #edf0e8}.selection-summary{color:#81897c;font-size:10px;line-height:1.5}.selection-summary strong{color:#3f4b36;font-size:11px}.btn{min-height:43px;padding:0 18px;border:1px solid transparent;border-radius:10px;cursor:pointer;font-size:12px;font-weight:750;transition:transform .15s,background .15s}.btn:hover{transform:translateY(-1px)}.btn:focus-visible,.choice:focus-visible{outline:3px solid #96b75d66;outline-offset:2px}.btn-primary{background:var(--green);color:#27351a}.btn-primary:hover{background:#d2ef8d}.btn-secondary{border-color:#e1e5dc;background:#fff;color:#60695c}.btn-secondary:hover{background:#f7f8f3}.setup-start{white-space:nowrap}
+    .preview-panel{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:350px;overflow:hidden;padding:24px;background:#293624;color:#f5f6ef}.preview-panel::after{position:absolute;right:-48px;bottom:-62px;width:210px;height:210px;border:1px solid #ffffff16;border-radius:50%;content:"";box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}.preview-top{display:flex;align-items:center;justify-content:space-between;color:#aeb8a3;font-size:9px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}.lock-mark{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#ffffff12;color:#d4ed9c;font-size:13px}.preview-center{position:relative;z-index:1;max-width:260px;margin:20px 0}.preview-center h2{margin:0;font-size:26px;line-height:1.1;letter-spacing:-.055em}.preview-center p{margin:10px 0 0;color:#bdc5b5;font-size:12px;line-height:1.6}.hidden-lines{display:grid;gap:8px;margin-top:19px;opacity:.45}.hidden-lines i{display:block;height:7px;border-radius:9px;background:#8a967e}.hidden-lines i:nth-child(2){width:87%}.hidden-lines i:nth-child(3){width:68%}.preview-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;padding-top:15px;border-top:1px solid #ffffff1a;color:#c3cbb9;font-size:10px}.preview-bottom strong{color:#e1edce;font-weight:700}
+    .session{display:none;overflow:hidden}.session.active{display:block}.session-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;border-bottom:1px solid #edf0e8}.session-name strong{display:block;font-size:13px}.session-name span{display:block;margin-top:3px;color:var(--muted);font-size:10px}.live-tag{display:flex;align-items:center;gap:7px;color:#66705f;font-size:10px;font-weight:700}.live-tag::before{width:7px;height:7px;border-radius:50%;background:#95ba52;content:""}.metrics{display:grid;grid-template-columns:repeat(3,1fr);padding:17px 22px;border-bottom:1px solid #edf0e8}.metric{padding:0 16px;border-right:1px solid #e9ece4}.metric:first-child{padding-left:0}.metric:last-child{border:0}.metric-label{display:block;margin-bottom:7px;color:#81897b;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.metric-value{font-size:24px;line-height:1;font-weight:760;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.metric-value small{margin-left:4px;color:#879080;font-size:10px;font-weight:600;letter-spacing:0}.metric:first-child .metric-value{color:#4d6d2d}.progress{height:3px;background:#f0f2eb}.progress-fill{width:0;height:100%;background:#97bb4f;transition:width .15s linear}.passage-wrap{margin:21px 22px 17px;padding:18px 19px 19px;border:1px solid #e8ece2;border-radius:13px;background:#fafbf8}.passage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px;color:#7d8677;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.passage-head .live-status{letter-spacing:0;text-transform:none;font-size:10px;font-weight:600}.passage{min-height:126px;color:#a0a69a;font:16px/1.9 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:-.025em;overflow-wrap:anywhere}.char.correct{color:#3c5826;background:#edf4e2;border-radius:2px}.char.incorrect{color:var(--red);background:#fcebe7;border-radius:2px;text-decoration:underline;text-decoration-color:#d36a5e;text-underline-offset:3px}.char.current{position:relative}.char.current::before{position:absolute;top:3px;bottom:1px;left:-1px;width:2px;border-radius:2px;background:#81a83d;content:"";animation:blink 1s steps(2,start) infinite}@keyframes blink{to{opacity:0}}
+    .typing-wrap{padding:0 22px 20px}.typing-label{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;color:#65705e;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.typing-label span:last-child{color:#899184;font-size:10px;font-weight:500;letter-spacing:0;text-transform:none}textarea{display:block;width:100%;min-height:90px;resize:vertical;padding:13px 14px;border:1px solid #dfe4d8;border-radius:10px;outline:none;background:#fff;color:var(--ink);font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;transition:border-color .15s,box-shadow .15s}textarea::placeholder{color:#a2a99b}textarea:focus{border-color:#9abd5c;box-shadow:0 0 0 3px #c4e87530}textarea:disabled{background:#f7f8f4;color:#878e80;cursor:not-allowed}.session-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 22px;border-top:1px solid #edf0e8;background:#fcfdfa}.session-actions .btn{min-height:38px}.result{display:none;margin:0 22px 18px;padding:13px 15px;border:1px solid #dfebca;border-radius:10px;background:#f1f7e5;color:#435b2a;font-size:12px;line-height:1.55}.result.visible{display:block}.result strong{font-weight:800}.footer{display:flex;justify-content:space-between;gap:18px;padding:16px 2px 0;color:#92998c;font-size:10px}
+    @media(max-width:760px){.page{width:min(100% - 28px,600px)}.topbar{height:67px}main{padding:35px 0 40px}.hero{align-items:flex-start;flex-direction:column;gap:15px;margin-bottom:20px}.setup-grid{grid-template-columns:1fr}.preview-panel{min-height:245px}.preview-center{margin:16px 0}.hidden-lines{max-width:340px}.session-bar,.metrics{padding-left:16px;padding-right:16px}.passage-wrap{margin:15px 13px;padding:15px 14px}.typing-wrap{padding:0 13px 15px}.session-actions{padding:13px}.result{margin:0 13px 14px}}
+    @media(max-width:480px){.page{width:calc(100% - 22px)}.top-note{font-size:10px}.hero h1{font-size:37px}.setup-panel{padding:21px 17px}.choice-row{gap:6px}.choice{padding:9px 8px}.choice strong{font-size:12px}.choice small{font-size:9px}.setup-bottom{align-items:flex-start;flex-direction:column}.setup-start{width:100%}.metrics{padding:15px 13px}.metric{padding:0 9px}.metric-value{font-size:21px}.passage{font-size:14px;line-height:1.8}.session-actions{align-items:flex-start;flex-direction:column}.session-actions .btn{width:100%}.footer{flex-direction:column;gap:5px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  
+    /* Warm beige and white finish */
+    :root{--ink:#29251f;--muted:#82796d;--line:#e7ded1;--canvas:#f3eee6;--white:#fffdfa;--green:#e4d1b5;--green-dark:#69543b;--soft:#f5ecdf;--shadow:0 18px 55px rgba(67,52,33,.07)}
+    body{background:var(--canvas);color:var(--ink)}
+    .topbar{border-color:#e4dacb}
+    .hero .eyebrow{color:#91734f}
+    .hero-mark{border-color:#e5d9c8;background:#faf7f1;color:#776247}
+    .panel{border-color:#e6ddcf;background:var(--white)}
+    .panel-kicker,.setting-helper{color:#887e70}
+    .choice{border-color:#e6ddcf;background:#fffdfa}
+    .choice:hover{border-color:#c9b292}
+    .choice[aria-pressed="true"]{border-color:#c7ad8a;background:#f7f0e6;box-shadow:inset 0 0 0 1px #c7ad8a}
+    .setup-bottom,.session-bar,.metrics,.session-actions{border-color:#eee7dc}
+    .btn-primary{background:#e5d2b7;color:#443722}
+    .btn-primary:hover{background:#ecdcc5}
+    .btn-secondary{border-color:#e4dbce;background:#fffdfa;color:#655c50}
+    .btn-secondary:hover{background:#f8f3ec}
+    .preview-panel{background:#e9ddcc;color:#352f26;border-color:#e0d2bf}
+    .preview-panel::after{border-color:#76634922;box-shadow:0 0 0 25px #7663490d,0 0 0 50px #76634908}
+    .preview-top,.preview-bottom{color:#6d5e49}
+    .lock-mark{background:#ffffff8c;color:#806744}
+    .preview-center p{color:#786c5b}
+    .hidden-lines{opacity:.38}
+    .hidden-lines i{background:#9a8568}
+    .preview-bottom{border-color:#b5a48c}
+    .metric:first-child .metric-value{color:#806342}
+    .progress-fill{background:#c6a77c}
+    .char.correct{color:#614c31;background:#f1e7d8}
+    .char.current::before{background:#a58356}
+    textarea:focus{border-color:#c3a57e;box-shadow:0 0 0 3px #e4d1b544}
+    .result{border-color:#e5d6bf;background:#f7f0e5;color:#675237}
+    .result strong{color:#59452e}
+    .live-tag::before{background:#bb9a6e}
+    .footer{color:#938777}
+    .hero-copy,.panel-intro,.choice small,.setting-helper,.preview-center p,.preview-bottom,.session-name span,.passage-head,.typing-label span:last-child,.footer{font-family:Georgia,"Times New Roman",serif}
+    .hero-copy{font-size:15px}
+    .panel-intro,.preview-center p{font-size:13px}
+    .choice small,.setting-helper,.session-name span,.passage-head,.typing-label span:last-child,.footer{font-size:11px}
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar"><a class="brand" href="#" aria-label="typetest home"><span class="brand-icon" aria-hidden="true">⌁</span>typetest</a><span class="top-note">A little practice goes a long way.</span></header>
+    <main>
+      <section class="hero" aria-labelledby="page-title"><div><p class="eyebrow">Your typing studio</p><h1 id="page-title">A small session.<br>A smoother rhythm.</h1><p class="hero-copy">Choose your time and character goal. Your passage will appear when you begin.</p></div><div class="hero-mark">✳ &nbsp;Practice at your own pace</div></section>
+      <section class="setup-grid" id="setup-view" aria-label="Set up a typing test">
+        <div class="panel setup-panel">
+          <p class="panel-kicker">Before we begin</p><h2 class="panel-title">Set up your session</h2><p class="panel-intro">Pick a time limit and decide how many characters you want to type.</p>
+          <div class="setting-group"><div class="setting-head"><span class="setting-label">Time limit</span><span class="setting-helper">Choose your pace</span></div><div class="choice-row" role="group" aria-label="Test duration"><button class="choice" type="button" data-duration="30" aria-pressed="false"><strong>30 sec</strong><small>Quick warm-up</small></button><button class="choice" type="button" data-duration="60" aria-pressed="true"><strong>1 min</strong><small>Steady practice</small></button><button class="choice" type="button" data-duration="120" aria-pressed="false"><strong>2 min</strong><small>Longer focus</small></button></div></div>
+          <div class="setting-group"><div class="setting-head"><span class="setting-label">Character goal</span><span class="setting-helper">Typing stops at your goal</span></div><div class="choice-row" role="group" aria-label="Character goal"><button class="choice" type="button" data-limit="100" aria-pressed="false"><strong>100 chars</strong><small>Short passage</small></button><button class="choice" type="button" data-limit="250" aria-pressed="true"><strong>250 chars</strong><small>Medium passage</small></button><button class="choice" type="button" data-limit="500" aria-pressed="false"><strong>500 chars</strong><small>Long passage</small></button></div></div>
+          <div class="setup-bottom"><div class="selection-summary">Your session<br><strong id="summary">1 min · 250 characters</strong></div><button class="btn btn-primary setup-start" id="start-btn" type="button">Start typing&nbsp; →</button></div>
+        </div>
+        <aside class="panel preview-panel" aria-label="Passage hidden until the test begins"><div class="preview-top"><span>Your passage</span><span class="lock-mark" aria-hidden="true">⌑</span></div><div class="preview-center"><h2>Ready when<br>you are.</h2><p>The passage stays tucked away until your timer starts. Take a breath, then begin.</p><div class="hidden-lines" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="preview-bottom"><span>Passage visibility</span><strong>Hidden until start</strong></div></aside>
+      </section>
+      <section class="panel session" id="session-view" aria-label="Typing test" aria-live="off">
+        <div class="session-bar"><div class="session-name"><strong>Your typing session</strong><span id="session-description">250 character goal · 1 minute</span></div><span class="live-tag" id="live-tag">In progress</span></div>
+        <div class="metrics" aria-live="polite"><div class="metric"><span class="metric-label">Time left</span><span class="metric-value" id="timer">60<small>sec</small></span></div><div class="metric"><span class="metric-label">Speed</span><span class="metric-value" id="wpm">—<small>wpm</small></span></div><div class="metric"><span class="metric-label">Accuracy</span><span class="metric-value" id="accuracy">—<small>%</small></span></div></div>
+        <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+        <div class="passage-wrap"><div class="passage-head"><span>Passage</span><span class="live-status" id="status">The clock is running</span></div><div class="passage" id="passage" aria-label="Passage to type"></div></div>
+        <div class="typing-wrap"><label class="typing-label" for="typing-input"><span>Your text</span><span id="input-hint">Type until you reach your character goal</span></label><textarea id="typing-input" rows="3" placeholder="Start typing the passage…" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="input-hint"></textarea></div>
+        <div class="session-actions"><span class="setting-helper" id="remaining-note">0 of 250 characters typed</span><button class="btn btn-secondary" id="reset-btn" type="button">End session</button></div>
+        <div class="result" id="result" role="status" aria-live="polite"></div>
+      </section>
+      <footer class="footer"><span>Made for focused practice.</span><span>Your settings stay on this page.</span></footer>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const durationOptions = [30, 60, 120];
+      const characterOptions = [100, 250, 500];
+      const sourcePassages = [
+        "Small steps can lead to meaningful progress. A few minutes of practice each day can help you build a steady rhythm, notice your mistakes, and feel more comfortable with every word. Take a breath, keep your eyes on the text, and let your fingers find their own pace. ",
+        "A curious mind finds something new in familiar places. The morning light moves across the desk, a quiet breeze stirs the leaves, and a fresh idea begins to take shape. Give yourself time to think, try a different path, and enjoy the process of learning along the way. ",
+        "On a clear afternoon, Maya packed a notebook and walked to the little park near her home. She watched birds hop between branches and wrote down the sounds around her. By the time the sun began to set, she had filled three pages with small observations. ",
+        "Good ideas often arrive when we make room to notice the world. A question can lead to a book, a conversation can spark a plan, and one small experiment can reveal a useful answer. Stay patient, keep exploring, and remember that progress grows with practice. "
+      ];
+      const $ = id => document.getElementById(id);
+      const setupView = $('setup-view'), sessionView = $('session-view'), passageEl = $('passage'), input = $('typing-input');
+      const timerEl = $('timer'), wpmEl = $('wpm'), accuracyEl = $('accuracy'), statusEl = $('status');
+      const progressEl = $('progress'), resultEl = $('result'), startBtn = $('start-btn'), resetBtn = $('reset-btn');
+      const summaryEl = $('summary'), descriptionEl = $('session-description'), remainingNote = $('remaining-note');
+      let duration = 60, characterGoal = 250, passage = '', timerId = null, startedAt = 0, active = false, finished = false;
+      let passageCursor = 0;
+      function updateSummary() {
+        summaryEl.textContent = `${duration === 60 ? '1 min' : `${duration} sec`} · ${characterGoal} characters`;
+      }
+      function makePassage(limit) {
+        let text = '';
+        while (text.length < limit) {
+          text += sourcePassages[passageCursor % sourcePassages.length];
+          passageCursor += 1;
+        }
+        return text.slice(0, limit);
+      }
+      function renderPassage(typed = '') {
+        passageEl.replaceChildren();
+        for (let i = 0; i < passage.length; i += 1) {
+          const span = document.createElement('span');
+          span.className = 'char';
+          span.textContent = passage[i];
+          if (i < typed.length) span.classList.add(typed[i] === passage[i] ? 'correct' : 'incorrect');
+          else if (i === typed.length && active) span.classList.add('current');
+          passageEl.append(span);
+        }
+      }
+      function getCounts() {
+        let correct = 0;
+        for (let i = 0; i < input.value.length; i += 1) if (input.value[i] === passage[i]) correct += 1;
+        return { correct, typed: input.value.length };
+      }
+      function elapsedSeconds() { return active ? Math.max((Date.now() - startedAt) / 1000, 1) : Math.max(1, duration); }
+      function updateStats() {
+        const { correct, typed } = getCounts();
+        const accuracy = typed ? Math.round(correct / typed * 100) : 0;
+        const elapsed = elapsedSeconds();
+        const wpm = Math.round((correct / 5) / (elapsed / 60));
+        wpmEl.innerHTML = `${active || finished ? wpm : '—'}<small>wpm</small>`;
+        accuracyEl.innerHTML = `${active || finished ? accuracy : '—'}<small>%</small>`;
+        const percent = characterGoal ? Math.min(100, Math.round(typed / characterGoal * 100)) : 0;
+        progressEl.style.width = `${percent}%`;
+        remainingNote.textContent = `${typed} of ${characterGoal} characters typed`;
+        renderPassage(input.value);
+        return { correct, typed, accuracy, wpm };
+      }
+      function startTest() {
+        if (active) return;
+        passage = makePassage(characterGoal);
+        input.value = '';
+        input.maxLength = characterGoal;
+        input.disabled = false;
+        setupView.hidden = true;
+        sessionView.classList.add('active');
+        active = true;
+        finished = false;
+        startedAt = Date.now();
+        timerEl.innerHTML = `${duration}<small>sec</small>`;
+        descriptionEl.textContent = `${characterGoal} character goal · ${duration === 60 ? '1 minute' : `${duration} seconds`}`;
+        statusEl.textContent = 'The clock is running';
+        $('live-tag').textContent = 'In progress';
+        $('input-hint').textContent = `Type up to ${characterGoal} characters`;
+        resultEl.classList.remove('visible');
+        resultEl.textContent = '';
+        updateStats();
+        input.focus();
+        timerId = window.setInterval(tick, 200);
+      }
+      function finish(reason) {
+        if (!active) return;
+        active = false;
+        finished = true;
+        clearInterval(timerId);
+        timerId = null;
+        input.disabled = true;
+        $('live-tag').textContent = reason === 'goal' ? 'Goal reached' : 'Session complete';
+        statusEl.textContent = reason === 'goal' ? 'Character goal reached' : 'Time is up';
+        $('input-hint').textContent = 'Your result is ready';
+        const stats = updateStats();
+        const elapsed = Math.max((Date.now() - startedAt) / 1000, 1);
+        const finalWpm = Math.round((stats.correct / 5) / (elapsed / 60));
+        wpmEl.innerHTML = `${finalWpm}<small>wpm</small>`;
+        resultEl.innerHTML = `<strong>${reason === 'goal' ? 'Character goal reached!' : 'Time is up!'}</strong> You typed ${stats.correct} correct characters at <strong>${finalWpm} WPM</strong> with <strong>${stats.accuracy}% accuracy</strong>.`;
+        resultEl.classList.add('visible');
+      }
+      function tick() {
+        const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+        const remaining = Math.max(0, duration - elapsed);
+        timerEl.innerHTML = `${remaining}<small>sec</small>`;
+        updateStats();
+        if (remaining <= 0) finish('time');
+      }
+      function endSession() {
+        clearInterval(timerId);
+        timerId = null;
+        active = false;
+        finished = false;
+        input.disabled = true;
+        input.value = '';
+        sessionView.classList.remove('active');
+        setupView.hidden = false;
+        updateSummary();
+      }
+      document.querySelectorAll('[data-duration]').forEach(button => button.addEventListener('click', () => {
+        if (active) return;
+        duration = Number(button.dataset.duration);
+        document.querySelectorAll('[data-duration]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        updateSummary();
+      }));
+      document.querySelectorAll('[data-limit]').forEach(button => button.addEventListener('click', () => {
+        if (active) return;
+        characterGoal = Number(button.dataset.limit);
+        document.querySelectorAll('[data-limit]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        updateSummary();
+      }));
+      startBtn.addEventListener('click', startTest);
+      resetBtn.addEventListener('click', endSession);
+      input.addEventListener('input', () => {
+        if (!active) return;
+        updateStats();
+        if (input.value.length >= characterGoal) finish('goal');
+      });
+      document.addEventListener('keydown', event => {
+        if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+          event.preventDefault();
+          active ? endSession() : startTest();
+        }
+      });
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>
